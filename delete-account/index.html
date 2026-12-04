@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delete your My Era-RX account</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #142628; line-height: 1.55; }
+    h1 { font-size: 1.6rem; }
+    .card { border: 1px solid #ccd; border-radius: 12px; padding: 16px; background: #fafafa; }
+    label { display: block; font-weight: 600; margin-top: 12px; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; }
+    button { margin-top: 16px; background: #0F3D46; color: #fff; border: 0; padding: 12px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .ok { color: #0a7; margin-top: 12px; }
+    .err { color: #b00; margin-top: 12px; }
+    .muted { color: #556; font-size: 0.95rem; }
+    a { color: #0F3D46; }
+  </style>
+</head>
+<body>
+  <h1>Delete your My Era-RX account</h1>
+  <p>You can permanently delete your account and associated personal data.</p>
+  <ul>
+    <li><strong>In the app (fastest):</strong> open <em>Me → Delete account</em>.</li>
+    <li><strong>Without the app:</strong> submit the form below, or email <a href="mailto:Support@myerarx.com?subject=Account%20deletion%20request">Support@myerarx.com</a>.</li>
+  </ul>
+  <div class="card">
+    <form id="f">
+      <label for="email">Account email</label>
+      <input id="email" name="email" type="email" required placeholder="you@example.com" />
+      <label for="note">Optional note</label>
+      <textarea id="note" name="note" rows="3" placeholder="Anything we should know"></textarea>
+      <button type="submit">Request account deletion</button>
+      <p id="msg" class="muted"></p>
+    </form>
+  </div>
+  <p class="muted">Deletion removes your profile, tracking data, community posts/comments, and associated photos. Some limited records may be retained where required for security or law.</p>
+  <p class="muted"><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms</a></p>
+  <script>
+    const API = 'https://api-my-era-rx.vercel.app/account/deletion-request';
+    const form = document.getElementById('f');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'muted';
+      msg.textContent = 'Sending…';
+      const email = document.getElementById('email').value;
+      const note = document.getElementById('note').value || undefined;
+      try {
+        const res = await fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, note }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || 'Request failed');
+        msg.className = 'ok';
+        msg.textContent = json.message || 'Request received.';
+        form.reset();
+      } catch (err) {
+        msg.className = 'err';
+        msg.innerHTML = 'Could not reach the API automatically. Please email <a href="mailto:Support@myerarx.com?subject=Account%20deletion%20request&body=' + encodeURIComponent('Please delete my My Era-RX account.\\nEmail: ' + email) + '">Support@myerarx.com</a> to request deletion.';
+      }
+    });
+  </script>
+</body>
+</html>
