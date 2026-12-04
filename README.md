@@ -15,7 +15,6 @@ Paste the Privacy Policy URL into Google Play Console → App content → Privac
 
 - **Company legal name:** My Era RX LLC
 - **Support email:** Support@myerarx.com
-- **Apple review contact:** Lisa Kroeger · lisa@myerarx.com
 - **Public phone (website):** (888) 615-0475
 - **Business address:** 7901 4th St N, Suite 300, St. Petersburg, FL 33702
 - **Website:** https://myerarx.com
