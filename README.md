@@ -8,6 +8,7 @@ Public Privacy Policy and Terms for the **My Era-RX** mobile app (`com.myerarx.a
 - Privacy Policy: https://myerarx-pixel.github.io/myerax-legal/privacy/
 - Terms: https://myerarx-pixel.github.io/myerax-legal/terms/
 - Delete account: https://myerarx-pixel.github.io/myerax-legal/delete-account/
+- Delete data: https://myerarx-pixel.github.io/myerax-legal/delete-data/
 
 Paste the Privacy Policy URL into Google Play Console → App content → Privacy policy, and App Store Connect → App Privacy.
 
